@@ -75,6 +75,21 @@ it), or **`empty text`** (`""`, for a node that strips or joins the string befor
 where `None` would raise). The `input` is lazy here too, so an unplugged branch is never
 computed. Category `Kinburg-Nodes/util`.
 
+**`Any Stash`** is Show Text's `use_saved_text` for values that are not text. Wire it into any link
+— a Morpheus `shots` chain, a latent, conditioning, audio. With `use_saved` off it is a plain wire
+that also saves what passes through; switch it on and the saved value is the output while the
+`value` input, being **lazy**, is not evaluated — so the upstream never runs, whatever its seeds
+do, and you can re-roll the sampler behind it as often as you like. The value is kept under the
+`slot` name: `keep` = **`disk`** writes it to `user/kinburg-nodes/stash/` and survives a restart
+(anything that will not pickle — a model, a CLIP — stays in memory instead, and `info` says so);
+**`memory`** only holds a reference until ComfyUI restarts, which is the choice for a multi-GB
+frame batch. Nodes naming the same slot share one value, across workflows too, and a node with
+nothing wired in simply reads its slot. A new node gets a random slot name and a copied one the
+original's with the next free number (`shots` → `shots 2`), so a copy starts empty rather than
+overwriting the original; type the same name into two nodes to share on purpose. The title shows
+the slot, with 🔒 while frozen. It is an output node, so it can be run on its own to fill the slot.
+Outputs `value` and `info` (what the slot holds, and where). Category `Kinburg-Nodes/util`.
+
 **`JSON Extract`** pulls fields out of a JSON string by path into separate `STRING` outputs. You
 write **one path per line** in the `paths` field (each line either a bare path or `path -> alias`;
 blank lines and `# comments` are ignored) and the node grows one **auto-labelled `value_*` output
