@@ -127,10 +127,13 @@ def _list_gguf_rel(d):
     """Every .gguf under `d`, RECURSIVELY, as paths relative to `d` with forward-slash separators —
     so models organized into subfolders show up as 'family/model.gguf' in the dropdown (the newer
     ComfyUI frontend even renders '/' as nested submenus), and the choice serializes the same on any
-    OS. Sorted case-insensitively so files in the same subfolder group together."""
+    OS. Sorted case-insensitively so files in the same subfolder group together. A llama.cpp
+    checkout (the GGUF converter clones one into models/llm/llama.cpp) is skipped: its
+    ggml-vocab-*.gguf are tokenizer test files, not models."""
     out = []
     if d and os.path.isdir(d):
-        for root, _dirs, files in os.walk(d):
+        for root, dirs, files in os.walk(d):
+            dirs[:] = [x for x in dirs if x.lower() != "llama.cpp"]
             for f in files:
                 if f.lower().endswith(".gguf"):
                     out.append(os.path.relpath(os.path.join(root, f), d).replace(os.sep, "/"))

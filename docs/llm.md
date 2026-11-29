@@ -178,7 +178,9 @@ forces `gbnf_grammar` output). Category `Kinburg-Nodes/LLM`.
 The **`model`** (Local LLM Settings) and **`mmproj`** (Vision Settings) pickers scan
 `ComfyUI/models/llm` **recursively**, so you can group a model with its `mmproj` — or organize
 families — into **subfolders**; they show as `folder/model.gguf` in the dropdown (and the newer
-ComfyUI frontend renders `/` as nested submenus). As before, pick the placeholder to type any
+ComfyUI frontend renders `/` as nested submenus). A `llama.cpp` checkout (the GGUF converter
+clones one into `models/llm/llama.cpp`) is skipped — its `ggml-vocab-*.gguf` are tokenizer test
+files, not models. As before, pick the placeholder to type any
 absolute path in `model_path` / `mmproj_path` instead.
 
 For an OpenAI-compatible **server** instead of the Python binding, see
