@@ -47,6 +47,7 @@ SUITES = [
     ("gate", "py", TESTS / "test_gate.py"),
     ("unplug", "py", TESTS / "test_unplug.py"),
     ("stash", "py", TESTS / "test_stash.py"),
+    ("text_split", "py", TESTS / "test_text_split.py"),
     ("diskcache", "py", TESTS / "test_diskcache.py"),
     ("audio_sr", "py", TESTS / "test_audio_sr.py"),
     ("remaster", "py", TESTS / "test_remaster.py"),

@@ -1,9 +1,9 @@
 # 🎨 Kinburg-Nodes
 
 <!-- BEGIN GENERATED badges — tools/gen_readme_index.py -->
-[![version](https://img.shields.io/badge/version-3.8.0-blue.svg)](pyproject.toml)
-[![nodes](https://img.shields.io/badge/nodes-116-orange.svg)](#-node-index)
-[![tests](https://img.shields.io/badge/tests-3016%20checks-brightgreen.svg)](#-tests)
+[![version](https://img.shields.io/badge/version-3.9.0-blue.svg)](pyproject.toml)
+[![nodes](https://img.shields.io/badge/nodes-117-orange.svg)](#-node-index)
+[![tests](https://img.shields.io/badge/tests-3308%20checks-brightgreen.svg)](#-tests)
 [![python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 [![license](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![ComfyUI Manager](https://img.shields.io/badge/ComfyUI--Manager-installable-8A2BE2.svg)](https://github.com/ltdrdata/ComfyUI-Manager)
@@ -22,7 +22,7 @@ One folder = one package: ComfyUI reads the node mappings from the root `__init_
 <!-- BEGIN GENERATED index — tools/gen_readme_index.py -->
 ## 📍 Node Index
 
-All **116** nodes, grouped by the package they live in. Every package links to its full documentation under [`docs/`](docs).
+All **117** nodes, grouped by the package they live in. Every package links to its full documentation under [`docs/`](docs).
 
 ### 🧠 LLM & Vision Systems
 
@@ -98,7 +98,7 @@ All **116** nodes, grouped by the package they live in. Every package links to i
 
 | Package | Nodes |
 |---|---|
-| [`util/` — General Workflow Utilities](docs/utilities.md#-util--general-workflow-utilities) | `Any Gate`, `Any Stash`, `Any Switch`, `Any Unplug`, `Any to String`, `Color Picker`, `Combo to String`, `Date String`, `JSON Extract`, `Load VAE (Precision)`, `String to Combo`, `Text Transform`, `Unlim Text Concat` |
+| [`util/` — General Workflow Utilities](docs/utilities.md#-util--general-workflow-utilities) | `Any Gate`, `Any Stash`, `Any Switch`, `Any Unplug`, `Any to String`, `Color Picker`, `Combo to String`, `Date String`, `JSON Extract`, `Load VAE (Precision)`, `String to Combo`, `Text Split`, `Text Transform`, `Unlim Text Concat` |
 | [`timer/` — Execution Timer](docs/utilities.md#-timer--execution-timer) | `Start Timer`, `Stop Timer` |
 | [`gen_info/` — Generation Info & Filter](docs/utilities.md#-gen_info--generation-info--filter) | `Generation Info`, `Generation Info Filter` |
 | [`group_control/` — Group Control 🎚️](docs/utilities.md#-group_control--group-control-) | `Group Control 🎚️` |
@@ -221,6 +221,7 @@ All **116** nodes, grouped by the package they live in. Every package links to i
 | Start Timer | `StartTimer` | `Kinburg-Nodes/util` |
 | Stop Timer | `StopTimer` | `Kinburg-Nodes/util` |
 | String to Combo | `StringToCombo` | `Kinburg-Nodes/util` |
+| Text Split | `KinburgTextSplit` | `Kinburg-Nodes/util` |
 | Text Transform | `KinburgTextTransform` | `Kinburg-Nodes/util` |
 | Token Counter (GGUF) | `KinburgTokenCounter` | `Kinburg-Nodes/LLM` |
 | Unlim Image Batch | `UnlimImageBatch` | `Kinburg-Nodes/image` |

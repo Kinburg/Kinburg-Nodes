@@ -9,7 +9,7 @@
 ## 🛠️ `util/` — General Workflow Utilities
 
 > **System Purpose & Overview**  
-> Essential general-purpose utility nodes: Date string, dynamic string concat, color picker, type converters, text transform, routing switches, JSON extraction, and a VAE loader at the precision you choose.
+> Essential general-purpose utility nodes: Date string, dynamic string concat and split, color picker, type converters, text transform, routing switches, JSON extraction, and a VAE loader at the precision you choose.
 
 **`Date String`** appends the current **date** (and optionally **time**) to a string, with
 selectable formats. Handy for building save paths: e.g. `project/2026-06-20` (a folder per
@@ -23,6 +23,15 @@ with `text_1` (required) and `text_2`, and each time you connect the last slot a
 one appears (disconnect and trailing empties collapse). `skip_empty` drops empty/unconnected
 inputs so they don't leave stray separators. Pairs naturally with **Color Caption** →
 Concat (newline) → the compare node's `captions`. Category `Kinburg-Nodes/util`.
+
+**`Text Split`** goes the other way: it cuts one `text` at a `delimiter` and outputs the pieces as
+a ComfyUI **list** of strings (`list`) plus their `count`, so whatever is wired downstream runs once
+per item — a prompt per line into a sampler, or For Each / Get by Index. The delimiter is literal
+(multi-line allowed; default is a newline, one item per line); empty splits on any run of
+whitespace. `use_regex` makes it a regular expression — `[,;]` for either character, `\n\s*\n` for
+blank-line paragraphs; capture groups in it never become items. `strip` trims each item and
+`skip_empty` drops the empty ones (doubled delimiters, a trailing newline). Category
+`Kinburg-Nodes/util`.
 
 **`Color Picker`** is the handy color control from Color Caption (a 10-swatch palette + a
 native color picker, or type a HEX) as a standalone node. Outputs the normalized `#RRGGBB`
